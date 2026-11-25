@@ -35,4 +35,15 @@ public class Motherboard extends HardwareComponent{
     public void setRAMsocket(String RAMsocket) {
         this.RAMsocket = RAMsocket;
     }
+
+    public String getSpecification(){
+        return "ID: " + getId()
+                + ", Name: " + getName()
+                + ", Brand: " + getBrand()
+                + ", Year: " + getYear()
+                + ", Price: " + getPrice()
+                + ", CPU Socket: " + CPUsocket
+                + ", GPU Socket: " + GPUsocket
+                + ", RAM Socket: " + RAMsocket;
+    }
 }

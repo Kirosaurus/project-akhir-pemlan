@@ -29,4 +29,15 @@ public class RAM extends HardwareComponent implements RGB{
     public String haveRGB(){
         return "This RAM have RGB";
     }
+
+    public String getSpecification(){
+        return "ID: " + getId()
+                + ", Name: " + getName()
+                + ", Brand: " + getBrand()
+                + ", Year: " + getYear()
+                + ", Price: " + getPrice()
+                + ", DDR: " + DDR
+                + ", Speed: " + speedRam
+                + ", " + haveRGB();
+    }
 }

@@ -54,4 +54,6 @@ public abstract class HardwareComponent{
     public void setPrice(Integer price) {
         this.price = price;
     }
+
+    public abstract String getSpecification();
 }

@@ -25,4 +25,14 @@ public class GPU extends HardwareComponent{
     public void setSocket(String socket){
         this.socket = socket;
     }
+
+    public String getSpecification(){
+        return "ID: " + getId()
+                + ", Name: " + getName()
+                + ", Brand: " + getBrand()
+                + ", Year: " + getYear()
+                + ", Price: " + getPrice()
+                + ", Clock: " + clock
+                + " MHz, Socket: " + socket;
+    }
 }
