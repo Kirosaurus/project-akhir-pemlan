@@ -5,7 +5,7 @@ public class Motherboard extends HardwareComponent{
     private String GPUsocket;
     private String RAMsocket;
 
-    public Motherboard(Integer id, String name, String brand, String year, Integer price, String CPUsocket, String GPUsocket, String RAMsocket) {
+    public Motherboard(String id, String name, String brand, String year, Integer price, String CPUsocket, String GPUsocket, String RAMsocket) {
         super(id, name, brand, year, price);
         this.CPUsocket = CPUsocket;
         this.GPUsocket = GPUsocket;

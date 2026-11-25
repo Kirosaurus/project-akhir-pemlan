@@ -4,7 +4,7 @@ public class GPU extends HardwareComponent{
     private Integer clock;
     private String socket;
 
-    public GPU(Integer id, String name, String brand, String year, Integer price, Integer clock, String socket) {
+    public GPU(String id, String name, String brand, String year, Integer price, Integer clock, String socket) {
         super(id, name, brand, year, price);
         this.clock = clock;
         this.socket = socket;

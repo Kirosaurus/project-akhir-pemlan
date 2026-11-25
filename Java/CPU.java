@@ -4,7 +4,7 @@ public class CPU extends HardwareComponent{
     private Integer clock;
     private String socket;
 
-    public CPU(Integer id, String name, String brand, String year, Integer price, Integer clock, String socket) {
+    public CPU(String id, String name, String brand, String year, Integer price, Integer clock, String socket) {
         super(id, name, brand, year, price);
         this.clock = clock;
         this.socket = socket;
