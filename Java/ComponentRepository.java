@@ -1,17 +1,24 @@
 package Java;
-
-public class ComponentRepository {
-    private Integer id;
-    private String name;
-    private String part;
-    private String year;
-    private Integer price;
-
-    public ComponentRepository(Integer id, String name, String part, String year, Integer price){
-        this.id = id;
-        this.name = name;
-        this.part = part;
-        this.year = year;
-        this.price = price;
+import java.util.*;
+public class ComponentRepository<T extends HardwareComponent> {
+    
+    // Menampung data komponen dengan ID sebagai key (Map<String, T>)
+    private final Map<String, T> components;
+    public ComponentRepository() {
+        this.components = new HashMap<>();
+    }
+    // Menambahkan komponen ke repository
+    public void add(T component) {
+        if (component != null) {
+            components.put(component.getId(), component);
+        }
+    }
+    // Mengambil komponen berdasarkan ID
+    public T getById(String id) {
+        return components.get(id);
+    }
+    // Mengambil semua komponen sebagai List untuk diolah dengan Stream API
+    public List<T> getAll() {
+        return new ArrayList<>(components.values());
     }
 }
