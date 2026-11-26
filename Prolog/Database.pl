@@ -102,7 +102,7 @@ gpu('GPU007', 'GeForce RTX 4060', 'NVIDIA', 2023, unknown, 8, unknown, 'PCIe4.0'
 gpu('GPU008', 'GeForce RTX 4080 SUPER', 'NVIDIA', 2024, unknown, 16, unknown, 'PCIe4.0', 34215).
 gpu('GPU009', 'GeForce RTX 4070 Ti SUPER', 'NVIDIA', 2024, unknown, 16, unknown, 'PCIe4.0', 31841).
 gpu('GPU010', 'GeForce RTX 4070 SUPER', 'NVIDIA', 2024, unknown, 12, unknown, 'PCIe4.0', 29940).
-gpu('GPU011', 'GeForce RTX 5090', 'NVIDIA', 2025, unknown, 32, 575, 'PCIe5.0', 39040).
+gpu('GPU011', 'GeForce RTX 5090', 'NVI DIA', 2025, unknown, 32, 575, 'PCIe5.0', 39040).
 gpu('GPU012', 'GeForce RTX 5080', 'NVIDIA', 2025, unknown, 16, 360, 'PCIe5.0', 35649).
 gpu('GPU013', 'GeForce RTX 5070 Ti', 'NVIDIA', 2025, unknown, 16, 300, 'PCIe5.0', 32331).
 gpu('GPU014', 'GeForce RTX 5070', 'NVIDIA', 2025, unknown, 12, 250, 'PCIe5.0', 28685).
@@ -179,3 +179,45 @@ motherboard('MB047', 'Prime B860-Plus', 'ASUS', 2025, unknown, 'FCLGA1851', 'PCI
 motherboard('MB048', 'Prime B860M-A WiFi', 'ASUS', 2025, unknown, 'FCLGA1851', 'PCIe5.0', 5).
 motherboard('MB049', 'Prime B860M-A', 'ASUS', 2025, unknown, 'FCLGA1851', 'PCIe5.0', 5).
 motherboard('MB050', 'Prime B860M-K', 'ASUS', 2025, unknown, 'FCLGA1851', 'PCIe4.0', 5).
+
+
+% ============================================================
+% BOTTLENECK ANALYSIS RULES
+% ============================================================
+
+% Normalisasi score CPU ke rentang 0.0 - 1.0
+% Score CPU tertinggi di database: 67223 (Core Ultra 9 285K)
+norm_cpu(CpuId, Norm) :-
+    cpu(CpuId, _, _, _, _, _, _, Score),
+    aggregate_all(max(S), cpu(_, _, _, _, _, _, _, S), MaxScore),
+    Norm is Score / MaxScore.
+
+% Normalisasi score GPU ke rentang 0.0 - 1.0
+% Score GPU tertinggi di database: 39040 (RTX 5090)
+norm_gpu(GpuId, Norm) :-
+    gpu(GpuId, _, _, _, _, _, _, _, Score),
+    aggregate_all(max(S), gpu(_, _, _, _, _, _, _, _, S), MaxScore),
+    Norm is Score / MaxScore.
+
+% Hitung persentase bottleneck antara CPU dan GPU
+% Pct  : seberapa besar selisih performa (0-100%)
+% Weak : komponen yang menjadi bottleneck (cpu / gpu / none)
+bottleneck_pct(CpuId, GpuId, Pct, Weak) :-
+    norm_cpu(CpuId, NC),
+    norm_gpu(GpuId, NG),
+    Pct is (1 - min(NC, NG) / max(NC, NG)) * 100,
+    ( NC < NG -> Weak = cpu
+    ; NG < NC -> Weak = gpu
+    ;            Weak = none
+    ).
+
+% Kategorisasi tingkat bottleneck berdasarkan persentase
+kategori(Pct, seimbang)       :- Pct < 10, !.
+kategori(Pct, dapat_diterima) :- Pct < 25, !.
+kategori(_,   signifikan).
+
+% Predikat utama yang mengembalikan semua info bottleneck sekaligus
+% Contoh penggunaan: cek_bottleneck('CPU001', 'GPU001', Pct, Weak, Kategori)
+cek_bottleneck(CpuId, GpuId, Pct, Weak, Kategori) :-
+    bottleneck_pct(CpuId, GpuId, Pct, Weak),
+    kategori(Pct, Kategori).
