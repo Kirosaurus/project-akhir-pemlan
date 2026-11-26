@@ -4,5 +4,5 @@ package Java;
  * RGB
  */
 public interface RGB {
-    public String haveRGB();
+    public Boolean haveRGB();
 }

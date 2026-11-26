@@ -3,11 +3,13 @@ package Java;
 public class CPU extends HardwareComponent{
     private Integer clock;
     private String socket;
+    private Integer performanceTier;
 
-    public CPU(String id, String name, String brand, String year, Integer price, Integer clock, String socket) {
+    public CPU(String id, String name, String brand, String year, Integer price, Integer clock, String socket, Integer performanceTier) {
         super(id, name, brand, year, price);
         this.clock = clock;
         this.socket = socket;
+        this.performanceTier = performanceTier;
     }
 
     public Integer getClock(){
@@ -26,6 +28,7 @@ public class CPU extends HardwareComponent{
         this.socket = socket;
     }
 
+    @Override 
     public String getSpecification(){
         return "ID: " + getId()
                 + ", Name: " + getName()

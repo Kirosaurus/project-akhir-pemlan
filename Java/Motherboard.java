@@ -1,23 +1,25 @@
 package Java;
 
 public class Motherboard extends HardwareComponent{
-    private String CPUsocket;
+    private String socket;
     private String GPUsocket;
-    private String RAMsocket;
+    private String ramType;
+    private Boolean haveWIFI;
 
-    public Motherboard(String id, String name, String brand, String year, Integer price, String CPUsocket, String GPUsocket, String RAMsocket) {
+    public Motherboard(String id, String name, String brand, String year, Integer price, String CPUsocket, String GPUsocket, String RAMsocket, Boolean haveWIFI) {
         super(id, name, brand, year, price);
-        this.CPUsocket = CPUsocket;
+        this.socket = CPUsocket;
         this.GPUsocket = GPUsocket;
-        this.RAMsocket = RAMsocket;
+        this.ramType = RAMsocket;
+        this.haveWIFI = haveWIFI;
     }
 
     public String getCPUsocket() {
-        return CPUsocket;
+        return socket;
     }
 
     public void setCPUsocket(String CPUsocket) {
-        this.CPUsocket = CPUsocket;
+        this.socket = CPUsocket;
     }
 
     public String getGPUsocket() {
@@ -29,21 +31,30 @@ public class Motherboard extends HardwareComponent{
     }
 
     public String getRAMsocket() {
-        return RAMsocket;
+        return ramType;
     }
 
     public void setRAMsocket(String RAMsocket) {
-        this.RAMsocket = RAMsocket;
+        this.ramType = RAMsocket;
     }
 
+    public Boolean getHaveWIFI() {
+        return haveWIFI;
+    }
+
+    public void setHaveWIFI(Boolean haveWIFI) {
+        this.haveWIFI = haveWIFI;
+    }
+
+    @Override 
     public String getSpecification(){
         return "ID: " + getId()
                 + ", Name: " + getName()
                 + ", Brand: " + getBrand()
                 + ", Year: " + getYear()
                 + ", Price: " + getPrice()
-                + ", CPU Socket: " + CPUsocket
+                + ", CPU Socket: " + socket
                 + ", GPU Socket: " + GPUsocket
-                + ", RAM Socket: " + RAMsocket;
+                + ", RAM Socket: " + ramType;
     }
 }

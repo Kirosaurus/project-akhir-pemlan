@@ -1,3 +1,7 @@
 {
-    "window.autoDetectColorScheme": true
+    "window.autoDetectColorScheme": true,
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "c:\\Program Files\\swipl\\lib\\jpl.jar"
+    ]
 }

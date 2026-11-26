@@ -26,10 +26,11 @@ public class RAM extends HardwareComponent implements RGB{
         this.speedRam = speedRam;
     }
 
-    public String haveRGB(){
-        return "This RAM have RGB";
+    public Boolean haveRGB(){
+        return true;
     }
 
+    @Override 
     public String getSpecification(){
         return "ID: " + getId()
                 + ", Name: " + getName()
