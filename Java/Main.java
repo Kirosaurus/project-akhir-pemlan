@@ -2,6 +2,7 @@ package Java;
 
 import org.jpl7.Query;
 import org.jpl7.Term;
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.List;
 import java.util.Scanner;
@@ -27,7 +28,14 @@ public class Main {
 
         // Load Database dari Prolog
         // Harus dipanggil .hasSolution() agar query benar-benar dieksekusi ke SWI-Prolog
-        Query.hasSolution("consult('C:/Users/andir/Documents/MATERI/KULIAH/Semester 3/Pemrograman Lanjut/Pertemuan 14/Prolog/Database.pl')");
+        String databasePath = Path.of("Prolog", "Database.pl")
+            .toAbsolutePath()
+            .normalize()
+            .toString()
+            .replace("\\", "/");
+        if (!Query.hasSolution("consult('" + databasePath + "')")) {
+            throw new IllegalStateException("Gagal memuat database Prolog: " + databasePath);
+        }
 
         // Muat data Prolog ke dalam repository Java
         DataLoader.loadCPU(cpuRepo);
