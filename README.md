@@ -3,7 +3,6 @@
 Aplikasi konsol (CLI) berbasis **Java + SWI-Prolog** untuk membantu memilih komponen PC (CPU, GPU, RAM, Motherboard) dan menganalisis **bottleneck** antara CPU dan GPU. Java menangani antarmuka dan alur program, sedangkan **basis pengetahuan (database) dan aturan analisis ada di Prolog**. Keduanya dihubungkan lewat **JPL** (Java–Prolog Interface).
 
 > Tugas Besar / LKM M12 Pemrograman Lanjut — TI-A, Kelompok 3
-> Anggota: _(isi nama anggota kelompok di sini)_
 
 ---
 
