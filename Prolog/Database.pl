@@ -92,24 +92,24 @@ cpu('CPU089', 'Core Ultra 5 235A', 'Intel', 2025, 269, 3.4, 'FCLGA1851', 38392).
 
 % GPU Database Section
 % gpu(ID, Name, Brand, Year, Price (USD), VRAM (GB), TDP (W), Interface, Score).
-gpu('GPU001', 'GeForce RTX 4090', 'NVIDIA', 2022, unknown, 24, unknown, 'PCIe4.0', 38012).
-gpu('GPU002', 'GeForce RTX 4080', 'NVIDIA', 2022, unknown, 16, unknown, 'PCIe4.0', 34443).
-gpu('GPU003', 'GeForce RTX 4070 Ti', 'NVIDIA', 2023, unknown, 12, unknown, 'PCIe4.0', 31511).
-gpu('GPU004', 'GeForce RTX 4070', 'NVIDIA', 2023, unknown, 12, unknown, 'PCIe4.0', 26850).
-gpu('GPU005', 'GeForce RTX 4060 Ti 16GB', 'NVIDIA', 2023, unknown, 16, unknown, 'PCIe4.0', 22519).
-gpu('GPU006', 'GeForce RTX 4060 Ti 8GB', 'NVIDIA', 2023, unknown, 8, unknown, 'PCIe4.0', 22596).
-gpu('GPU007', 'GeForce RTX 4060', 'NVIDIA', 2023, unknown, 8, unknown, 'PCIe4.0', 19476).
-gpu('GPU008', 'GeForce RTX 4080 SUPER', 'NVIDIA', 2024, unknown, 16, unknown, 'PCIe4.0', 34215).
-gpu('GPU009', 'GeForce RTX 4070 Ti SUPER', 'NVIDIA', 2024, unknown, 16, unknown, 'PCIe4.0', 31841).
-gpu('GPU010', 'GeForce RTX 4070 SUPER', 'NVIDIA', 2024, unknown, 12, unknown, 'PCIe4.0', 29940).
-gpu('GPU011', 'GeForce RTX 5090', 'NVI DIA', 2025, unknown, 32, 575, 'PCIe5.0', 39040).
-gpu('GPU012', 'GeForce RTX 5080', 'NVIDIA', 2025, unknown, 16, 360, 'PCIe5.0', 35649).
-gpu('GPU013', 'GeForce RTX 5070 Ti', 'NVIDIA', 2025, unknown, 16, 300, 'PCIe5.0', 32331).
-gpu('GPU014', 'GeForce RTX 5070', 'NVIDIA', 2025, unknown, 12, 250, 'PCIe5.0', 28685).
-gpu('GPU015', 'GeForce RTX 5060 Ti 16GB', 'NVIDIA', 2025, unknown, 16, 180, 'PCIe5.0', 22633).
-gpu('GPU016', 'GeForce RTX 5060 Ti 8GB', 'NVIDIA', 2025, unknown, 8, 180, 'PCIe5.0', 21737).
+gpu('GPU001', 'GeForce RTX 4090', 'NVIDIA', 2022, 4799, 24, 450, 'PCIe4.0', 38012).
+gpu('GPU002', 'GeForce RTX 4080', 'NVIDIA', 2022, 1799, 16, 320, 'PCIe4.0', 34443).
+gpu('GPU003', 'GeForce RTX 4070 Ti', 'NVIDIA', 2023, 1525, 12, 285, 'PCIe4.0', 31511).
+gpu('GPU004', 'GeForce RTX 4070', 'NVIDIA', 2023, 899, 12, 200, 'PCIe4.0', 26850).
+gpu('GPU005', 'GeForce RTX 4060 Ti 16GB', 'NVIDIA', 2023, 499, 16, 165, 'PCIe4.0', 22519).
+gpu('GPU006', 'GeForce RTX 4060 Ti 8GB', 'NVIDIA', 2023, 699, 8, 160, 'PCIe4.0', 22596).
+gpu('GPU007', 'GeForce RTX 4060', 'NVIDIA', 2023, 599, 8, 115, 'PCIe4.0', 19476).
+gpu('GPU008', 'GeForce RTX 4080 SUPER', 'NVIDIA', 2024, 1977, 16, 320, 'PCIe4.0', 34215).
+gpu('GPU009', 'GeForce RTX 4070 Ti SUPER', 'NVIDIA', 2024, 1499, 16, 285, 'PCIe4.0', 31841).
+gpu('GPU010', 'GeForce RTX 4070 SUPER', 'NVIDIA', 2024, 1270, 12, 220, 'PCIe4.0', 29940).
+gpu('GPU011', 'GeForce RTX 5090', 'NVIDIA', 2025, 6499, 32, 575, 'PCIe5.0', 39040).
+gpu('GPU012', 'GeForce RTX 5080', 'NVIDIA', 2025, 2149, 16, 360, 'PCIe5.0', 35649).
+gpu('GPU013', 'GeForce RTX 5070 Ti', 'NVIDIA', 2025, 1479, 16, 300, 'PCIe5.0', 32331).
+gpu('GPU014', 'GeForce RTX 5070', 'NVIDIA', 2025, 799, 12, 250, 'PCIe5.0', 28685).
+gpu('GPU015', 'GeForce RTX 5060 Ti 16GB', 'NVIDIA', 2025, 799, 16, 180, 'PCIe5.0', 22633).
+gpu('GPU016', 'GeForce RTX 5060 Ti 8GB', 'NVIDIA', 2025, 519, 8, 180, 'PCIe5.0', 21737).
 gpu('GPU017', 'GeForce RTX 5060', 'NVIDIA', 2025, 299, 8, 145, 'PCIe5.0', 20577).
-gpu('GPU018', 'GeForce RTX 5050', 'NVIDIA', 2025, unknown, 8, 130, 'PCIe5.0', 16688).
+gpu('GPU018', 'GeForce RTX 5050', 'NVIDIA', 2025, 419, 8, 130, 'PCIe5.0', 16688).
 
 % RAM Database Section
 % ram(ID, Name, Brand, Year, Price (USD), DDR, SpeedRam (MT/s)).
@@ -121,7 +121,7 @@ ram('RAM005', 'FURY Beast RGB 16GB 2x8GB', 'Kingston', 2022, 269.99, 5, 5200).
 ram('RAM006', 'FURY Beast RGB 32GB 2x16GB', 'Kingston', 2022, unknown, 5, 5200).
 ram('RAM007', 'FURY Beast RGB 32GB 2x16GB', 'Kingston', 2022, 459.99, 5, 5600).
 ram('RAM008', 'FURY Beast RGB 32GB 2x16GB EXPO','Kingston', 2022, unknown, 5, 6000).
-ram('RAM009', 'FURY Beast 32GB 2x16GB EXPO', 'Kingston', 2022, unknown, 5, 6000).
+ram('RAM009', 'FURY Beast 32GB 2x16GB EXPO', 'Kingston', 2022, 679.99, 5, 6000).
 ram('RAM010', 'FURY Renegade 32GB 2x16GB', 'Kingston', 2022, unknown, 5, 6000).
 ram('RAM011', 'FURY Renegade 32GB 2x16GB', 'Kingston', 2022, unknown, 5, 6400).
 ram('RAM012', 'FURY Renegade CUDIMM 24GB', 'Kingston', 2024, unknown, 5, 8400).
@@ -133,7 +133,7 @@ motherboard('MB001', 'ROG Strix Z690-A Gaming WiFi', 'ASUS', 2022, unknown, 'FCL
 motherboard('MB002', 'ROG Strix B660-I Gaming WiFi', 'ASUS', 2022, 219.99,  'FCLGA1700', 'PCIe5.0', 5).
 motherboard('MB003', 'ROG Maximus Z790 Extreme','ASUS', 2022, unknown, 'FCLGA1700', 'PCIe5.0', 5).
 motherboard('MB004', 'ROG Maximus Z790 Apex', 'ASUS', 2022, unknown, 'FCLGA1700', 'PCIe5.0', 5).
-motherboard('MB005', 'ROG Maximus Z790 Hero', 'ASUS', 2022, unknown, 'FCLGA1700', 'PCIe5.0', 5).
+motherboard('MB005', 'ROG Maximus Z790 Hero', 'ASUS', 2022, 549.99, 'FCLGA1700', 'PCIe5.0', 5).
 motherboard('MB006', 'ROG Strix Z790-E Gaming WiFi','ASUS', 2022, unknown, 'FCLGA1700', 'PCIe5.0', 5).
 motherboard('MB007', 'ROG Strix Z790-F Gaming WiFi', 'ASUS', 2022, unknown, 'FCLGA1700', 'PCIe5.0', 5).
 motherboard('MB008', 'ROG Strix Z790-I Gaming WiFi', 'ASUS', 2022, unknown, 'FCLGA1700', 'PCIe5.0', 5).

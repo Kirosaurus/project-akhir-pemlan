@@ -430,12 +430,15 @@ public class ComponentPagination {
         for (int i = 0; i < itemsOnPage; i++) {
             T item = items.get(start + i);
             String pointer = (i == cursorIndex) ? " > " : "   ";
-                out.printf("%s%2d. %-32s Year: %s  $ %,d%n",
+            String hargaText = item.getPrice() != null
+                    ? String.format("$ %,d", item.getPrice())
+                    : "Rp ?";
+            out.printf("%s%2d. %-32s Year: %s  %s%n",
                     pointer,
                     start + i + 1,
                     item.getName(),
                     item.getYear(),
-                    item.getPrice() != null ? item.getPrice() : 0);
+                    hargaText);
         }
 
         out.println("----------------------------------------------------------");
