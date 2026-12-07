@@ -36,6 +36,24 @@ public class PCBuild {
                 motherboard.getName(), motherboard.getRAMsocket()
             ));
         }
+
+        // Check compatibility between GPU & Motherboard. PCIe generations are
+        // backward compatible, so a generation mismatch is still compatible.
+        if (gpu != null && !isPcieCompatible(gpu.getBusInterface(), motherboard.getGPUsocket())) {
+            throw new NoCompatibleBuildException(String.format(
+                "Tidak Kompatibel: Interface GPU '%s' (%s) tidak cocok dengan slot Motherboard '%s' (%s)!",
+                gpu.getName(), gpu.getBusInterface(),
+                motherboard.getName(), motherboard.getGPUsocket()
+            ));
+        }
+    }
+
+    private boolean isPcieCompatible(String gpuInterface, String motherboardInterface) {
+        if (gpuInterface == null || motherboardInterface == null) return false;
+        String gpuNormalized = gpuInterface.replaceAll("\\s+", "").toLowerCase();
+        String motherboardNormalized = motherboardInterface.replaceAll("\\s+", "").toLowerCase();
+        return gpuNormalized.equals(motherboardNormalized)
+                || (gpuNormalized.startsWith("pcie") && motherboardNormalized.startsWith("pcie"));
     }
 
     // Calculate total price of Hardware

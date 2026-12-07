@@ -47,8 +47,9 @@ public class Main {
         
         while(is_running){
             System.out.println("1. Cari Rekomendasi");
-            System.out.println("2. Cek Performa atau Kompatibilitas dari Komponen yang Dipilih");
-            System.out.println("3. Keluar");
+            System.out.println("2. Cek Performa (Bottleneck CPU dan GPU)");
+            System.out.println("3. Cek Kompatibilitas Komponen");
+            System.out.println("4. Keluar");
 
             System.out.print("Pilih opsi : ");
             s = input.nextLine().trim();
@@ -143,6 +144,17 @@ public class Main {
                     input.nextLine();
                     break;
                 case 3:
+                    PCBuild build = new PCBuild(selectedCpu, selectedRam, selectedMotherboard, selectedGpu);
+                    try {
+                        build.checkCompability();
+                        System.out.println("\n[✓] Komponen yang dipilih kompatibel.");
+                    } catch (NoCompatibleBuildException e) {
+                        System.out.println("\n[!] " + e.getMessage());
+                    }
+                    System.out.print("\nTekan Enter untuk kembali...");
+                    input.nextLine();
+                    break;
+                case 4:
                     is_running = false;
                     break;
                 default :
