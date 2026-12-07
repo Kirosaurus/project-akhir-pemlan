@@ -430,7 +430,7 @@ public class ComponentPagination {
         for (int i = 0; i < itemsOnPage; i++) {
             T item = items.get(start + i);
             String pointer = (i == cursorIndex) ? " > " : "   ";
-                out.printf("%s%2d. %-32s Year: %s  Rp %,d%n",
+                out.printf("%s%2d. %-32s Year: %s  $ %,d%n",
                     pointer,
                     start + i + 1,
                     item.getName(),
